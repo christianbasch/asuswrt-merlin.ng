@@ -55,7 +55,11 @@ UTLOBJS = bcmwpa.o bcmutils.o
 
 ifeq ($(wildcard ../*.c), )
 all:
+ifeq ($(BUILD_NAME),RT-AC87U)
+	cp ./prebuilt/$(BUILD_NAME)/nas .
+else
 	-cp ./prebuilt/nas .
+endif
 else
 all: nas
 endif

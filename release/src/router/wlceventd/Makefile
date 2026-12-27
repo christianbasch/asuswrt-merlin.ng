@@ -62,7 +62,11 @@ vpath %.c $(SRCBASE)/shared $(WLAN_ComponentSrcDirs)
 
 ifeq ($(wildcard $(SRCBASE)/router/wlceventd/*.c),)
 all:
+ifeq ($(BUILD_NAME),RT-AC87U)
+	cp -f prebuilt_arm/$(BUILD_NAME)/wlceventd wlceventd
+else
 	-cp -f prebuilt$(BCMEX)$(EX7)/wlceventd wlceventd
+endif
 else
 all: wlceventd
 endif

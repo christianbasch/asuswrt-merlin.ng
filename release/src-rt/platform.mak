@@ -438,7 +438,7 @@ define platformKernelConfig
 				fi; \
 			fi; \
 			if [ -d $(SRCBASE)/router/wl_arm/prebuilt/$(BUILD_NAME) ]; then \
-				mkdir $(SRCBASE)/wl/linux ; \
+				mkdir -p $(SRCBASE)/wl/linux ; \
 				cp $(SRCBASE)/router/wl_arm/prebuilt/$(BUILD_NAME)/wl*.o $(SRCBASE)/wl/linux ; \
 			fi; \
 			if [ -d $(SRCBASE)/router/et_arm/prebuilt ]; then \
