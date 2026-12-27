@@ -29,6 +29,28 @@ ARM binaries and their direct library dependencies. Its 62 MiB limit assumes
 the standard single-image NAND layout with 2 MiB reserved for boot and
 NVRAM. Confirm the actual Linux partition size on the device before use.
 
+### Check the router before hardware testing
+
+From an existing router shell, capture the output of these read-only commands
+in a local text file named `device.txt`. Put the product ID on the first line
+and the complete partition table below it.
+
+```sh
+nvram get productid
+cat /proc/mtd
+```
+
+On the build host, run the following with Python 3.
+
+```bash
+python3 tools/rt-ac87u/preflight.py /path/to/firmware.trx device.txt
+```
+
+The check validates the TRX header, checksum and compressed kernel, then
+compares its size with the reported `linux` partition. The `rootfs` partition
+overlaps it. Dual-image layouts require manual review. A passing result cannot
+confirm usable NAND capacity, bootloader acceptance, boot or radio operation.
+
 ### Manual Linux build
 
 Use a fresh checkout on a case-sensitive Linux filesystem with the Merlin
