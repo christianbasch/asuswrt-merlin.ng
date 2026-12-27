@@ -46,6 +46,9 @@ sub includelist_htmlprep {
 sub excludelist {
 	my $fn = shift;
 # Case exact	
+	if ($fn eq "Captive_Portal_Advanced_template.js") { return 1; }
+	if ($fn eq "Captive_Portal_template.js") { return 1; }
+	if ($fn eq "chart.min.js") { return 1; }
 	if ($fn eq "jquery.js") { return 1; }
 	if ($fn eq "svg.js") { return 1; }
 	if ($fn eq "tablesorter.js") { return 1; }
